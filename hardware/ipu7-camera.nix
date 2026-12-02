@@ -1,12 +1,9 @@
 # Dell XPS 14 DA14260: OV08X40 on Panther Lake IPU7.
-{ config, lib, pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
-  # CVS and the audio amplifiers share a GPIO on this Dell. The upstream
-  # fix obtains the wake IRQ without reserving the amplifier's pin.
-  boot.extraModulePackages = [
-    (config.boot.kernelPackages.callPackage ../pkgs/intel-cvs.nix { })
-  ];
+  # The kernel includes the CVS wake IRQ fix that avoids reserving the GPIO
+  # shared with this Dell's audio amplifiers.
   # Intel's packaged HAL predates the Linux 7.2 CVS media bridge. Backport
   # upstream topology support until nixpkgs includes it for Panther Lake.
   nixpkgs.overlays = [
@@ -17,7 +14,7 @@
     })
   ];
 
-  # Linux 7.2 supplies CVS, USB-I/O and the sensor driver. The IPU7 module
+  # The kernel supplies CVS, USB-I/O and the sensor driver. The IPU7 module
   # adds Intel's PSys driver, factory tuning and the processed virtual camera.
   boot.kernelModules = [
     "usbio"

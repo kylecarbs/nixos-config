@@ -28,7 +28,7 @@ Server network exposure:
 Kernel security updates:
 
 - The server and desktop use `nixpkgs-kernel` for their 6.18 LTS kernel. Update that input independently of application packages and keep it at 6.18.63 or newer for NoisyTCP (CVE-2026-99288).
-- The laptop carries the upstream NoisyTCP patch while its kernel is older than 7.3.4. Remove the backport when its main nixpkgs input supplies a fixed kernel.
+- The laptop uses `linuxPackages_latest` from `nixpkgs-kernel`, with a minimum kernel version of 7.3.4 for NoisyTCP. Prefer an unmodified kernel from the binary cache over a local kernel backport that forces a full compile; keep the PSys ABI patch on the separate camera module.
 - Building or staging a kernel does not fix the running kernel; verify the booted version after reboot. Backports keep the version number, so also compare the booted kernel store path against the staged generation. A patched host kernel also protects its containers.
 
 Laptop display:
@@ -45,6 +45,7 @@ Camera validation:
 - Keep image processing and sensor tuning in the shared camera producer so every application receives the same processed image. The IPU7 laptop uses Intel's hardware ISP through the NixOS IPU7 module and V4L2 relay; prevent libcamera from competing for its raw sensor.
 - Test exposure recovery after lighting changes and compare 720p/1080p output after auto-exposure settles. A successful stream alone does not establish image quality. Verify the shared PipeWire path as well as the processed V4L2 camera.
 - After camera stack updates, verify microphone capture and relay restart discovery too: this Dell's CVS bridge shares an audio GPIO, and the loopback device only advertises capture after its producer starts.
+- Linux 7.3.4 includes the CVS wake IRQ fix for the shared audio GPIO. Use the in-tree CVS driver rather than restoring the obsolete out-of-tree replacement.
 - Keep the out-of-tree PSys module's shared structures compatible with the in-tree IPU7 core. Vendor-only fields in `ipu7_bus_device` caused an out-of-bounds write and a boot hang in `cvs_core_probe`; the PSys ABI patch keeps its mutex private and removes the unsupported callback. A working stream alone does not rule out this memory corruption.
 - `fetchpatch` hashes cover normalized patches, not raw Patchwork mbox downloads. Inspect the patch content before correcting a hash mismatch.
 

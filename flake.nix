@@ -27,6 +27,18 @@
         ./hosts/gui.nix
         ./hardware/laptop-amd64.nix
         {
+          boot.kernelPackages =
+            let
+              kernelPackages = nixpkgs-kernel.legacyPackages.${system}.linuxPackages_latest;
+            in
+            assert nixpkgs.lib.versionAtLeast kernelPackages.kernel.version "7.3.4";
+            kernelPackages.extend (final: prev: {
+              # Keep the vendor PSys module compatible with the in-tree core.
+              ipu7-drivers = prev.ipu7-drivers.overrideAttrs (old: {
+                patches = (old.patches or [ ]) ++ [ ./patches/ipu7/psys-in-tree-abi.patch ];
+              });
+            });
+
           home-manager.users.kyle = { pkgs, ... }:
             let
               # Follow Pods' compiler pin without updating the host packages.

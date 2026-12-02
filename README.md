@@ -48,9 +48,12 @@ These match the default ports used by the `airplay-linux` CLI. The rules take
 effect after applying the configuration; temporary manual firewall rules are
 replaced when the firewall restarts or the machine reboots.
 
-The server and desktop use the 6.18 LTS kernel from a separate
-`nixpkgs-kernel` input so kernel security updates do not require updating the
-other system packages.
+The server and desktop use the 6.18 LTS kernel and the laptop uses the latest
+stable kernel from a separate `nixpkgs-kernel` input, so kernel security updates
+do not require updating the other system packages. The laptop requires Linux
+7.3.4 or newer, which includes the NoisyTCP and CVS shared-GPIO fixes. Its kernel
+can come from Nix's binary cache; the PSys camera module keeps its separate ABI
+patch without forcing a full kernel compilation.
 To update and stage a kernel for the next reboot:
 
 ```sh
@@ -58,13 +61,11 @@ nix flake update nixpkgs-kernel
 sudo nixos-rebuild boot --flake .#server-amd64
 ```
 
-Use `desktop-amd64` for the desktop. The laptop keeps its existing kernel
-package and carries the upstream NoisyTCP patch until that package reaches
-Linux 7.3.4 or newer; rebuild it with `laptop-amd64`.
+Use `desktop-amd64` or `laptop-amd64` for the other hosts.
 
 Reboot when ready, then check `uname -r` to verify the new kernel is running.
-The laptop backport keeps the same version number. After rebuilding and
-rebooting it, verify that the booted kernel matches the staged generation:
+After rebuilding and rebooting, verify that the booted kernel matches the
+staged generation:
 
 ```sh
 readlink -f /run/booted-system/kernel /nix/var/nix/profiles/system/kernel
