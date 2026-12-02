@@ -27,7 +27,7 @@ Kernel security updates:
 
 Laptop display:
 
-- Keep the Dell laptop's internal display at 120 Hz and use the Intel `xe` driver's default display power management. Avoid blanket kernel overrides that disable display power-saving features.
+- Keep the Dell laptop's internal display at 120 Hz. Restore Intel `xe` power-saving defaults one feature at a time after verifying boot, suspend/resume, and external displays. The base configuration retains the working overrides during validation; the `display-fbc` specialisation tests only frame-buffer compression.
 - Display power-management kernel parameters require a reboot to take effect; rebuilding alone does not change the running driver.
 
 Apple keyboards:
@@ -39,11 +39,10 @@ Camera validation:
 - Keep image processing and sensor tuning in the shared camera producer so every application receives the same processed image. The IPU7 laptop uses Intel's hardware ISP through the NixOS IPU7 module and V4L2 relay; prevent libcamera from competing for its raw sensor.
 - Test exposure recovery after lighting changes and compare 720p/1080p output after auto-exposure settles. A successful stream alone does not establish image quality. Verify the shared PipeWire path as well as the processed V4L2 camera.
 - After camera stack updates, verify microphone capture and relay restart discovery too: this Dell's CVS bridge shares an audio GPIO, and the loopback device only advertises capture after its producer starts.
+- Keep the out-of-tree PSys module's shared structures compatible with the in-tree IPU7 core. Vendor-only fields in `ipu7_bus_device` caused an out-of-bounds write and a boot hang in `cvs_core_probe`; the PSys ABI patch keeps its mutex private and removes the unsupported callback. A working stream alone does not rule out this memory corruption.
 - `fetchpatch` hashes cover normalized patches, not raw Patchwork mbox downloads. Inspect the patch content before correcting a hash mismatch.
 
 Agent behavior:
 
 - Ask for direction when a decision would otherwise require an implicit assumption.
 - After making changes, clean up old or legacy code and documentation that the change makes obsolete.
-- When working on projects, always leverage the `code-review`, `code-style`, and `update-docs` skills.
-- After modifying code, use `update-docs` to decide whether `AGENTS.md` should be created or updated.

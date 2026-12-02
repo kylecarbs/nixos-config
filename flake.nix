@@ -22,6 +22,8 @@
           kyle.gui = {
             swayModKey = "Mod4";
             swayExtraConfig = ''
+              input type:touchpad dwt disabled
+
               input "1:1:AT_Translated_Set_2_keyboard" {
                 xkb_layout us
                 xkb_options altwin:swap_lalt_lwin

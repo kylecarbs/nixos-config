@@ -11,7 +11,12 @@
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ "xe" ]; # Early modesetting for Intel Arc GPU
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest.extend (final: prev: {
+    # PSys must not extend structures allocated by the in-tree IPU7 core.
+    ipu7-drivers = assert prev.kernelAtLeast "6.17"; prev.ipu7-drivers.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../patches/ipu7/psys-in-tree-abi.patch ];
+    });
+  });
   # NoisyTCP (CVE-2026-99288): keep the laptop's current kernel/driver stack
   # until its package input supplies a fixed release (Linux 7.3.4 or newer).
   boot.kernelPatches = lib.optional (lib.versionOlder pkgs.linux_latest.version "7.3.4") {
@@ -33,6 +38,21 @@
     evdev:input:b0003v05ACp026C*
      KEYBOARD_KEY_700e0=rightctrl
   '';
+
+  # Retain the working display settings while validating the camera memory
+  # corruption fix. Test power-saving features individually before promotion.
+  boot.kernelParams = [
+    "xe.enable_psr=0"
+    "xe.enable_panel_replay=0"
+    "xe.enable_fbc=0"
+    "xe.enable_dc=0"
+    "xe.disable_power_well=0"
+    "xe.enable_sagv=0"
+  ];
+  specialisation.display-fbc.configuration = {
+    boot.kernelParams = lib.mkForce (lib.remove "xe.enable_fbc=0" config.boot.kernelParams);
+    system.nixos.tags = [ "display-fbc" ];
+  };
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 5;
