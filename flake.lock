@@ -99,12 +99,54 @@
         "type": "github"
       }
     },
+    "pods": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796227757,
+        "narHash": "sha256-4ahFctCp2p0UOEZ/73S33LX9baG6Eag3aH/zGUq9rtw=",
+        "owner": "superultrainc",
+        "repo": "pods",
+        "rev": "12690be73a8bcf3aa211b795a56287ed40acfcbf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "superultrainc",
+        "repo": "pods",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-kernel": "nixpkgs-kernel",
+        "pods": "pods",
+        "rust-overlay": "rust-overlay",
         "vscode-server": "vscode-server"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796151532,
+        "narHash": "sha256-63hPYv/hYH04y0RhFwlmJSgnT9QKLQ26Uza3GWH0x5U=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "5543c39be2dcdd4e126736a764789e7ed7af4f74",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "vscode-server": {

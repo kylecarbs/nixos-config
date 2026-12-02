@@ -4,6 +4,16 @@ This repository holds the NixOS configuration for my computers.
 
 Feel free to use it as a reference!
 
+The laptop enables [Pods](https://github.com/superultrainc/pods) for AirPods
+controls, battery levels, ear detection, and a PipeWire microphone. Apply with
+`make laptop`; the `podsd` user service starts with the graphical session and
+shows its controls in the Sway tray. BlueZ experimental advertisement monitoring
+enables nearby case battery readings and auto connect after the AirPods have
+connected once with Pods running. Check the service with
+`systemctl --user status podsd` and inspect the AirPods with `pods status`.
+Pods uses its upstream Rust toolchain pin; update it with
+`nix flake update pods rust-overlay`.
+
 The laptop and desktop enable CUPS and Avahi to discover network printers,
 including driverless IPP/AirPrint printers. Apply the configuration with
 `make laptop` or `make desktop`, then reopen Chrome and select the printer under

@@ -6,9 +6,17 @@
     nixpkgs-kernel.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     home-manager.url = "github:nix-community/home-manager";
     vscode-server.url = "github:nix-community/nixos-vscode-server";
+    pods = {
+      url = "github:superultrainc/pods";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-kernel, home-manager, vscode-server }: {
+  outputs = { self, nixpkgs, nixpkgs-kernel, home-manager, vscode-server, pods, rust-overlay }: {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixpkgs-fmt;
 
     # Dell XPS 14"
@@ -19,6 +27,26 @@
         ./hosts/gui.nix
         ./hardware/laptop-amd64.nix
         {
+          home-manager.users.kyle = { pkgs, ... }:
+            let
+              # Follow Pods' compiler pin without updating the host packages.
+              toolchain = (pkgs.extend rust-overlay.overlays.default).rust-bin.fromRustupToolchainFile "${pods}/rust-toolchain.toml";
+            in
+            {
+              imports = [ pods.homeManagerModules.default ];
+              services.pods = {
+                enable = true;
+                package = pkgs.callPackage "${pods}/packaging/nix/package.nix" {
+                  rustPlatform = pkgs.makeRustPlatform {
+                    cargo = toolchain;
+                    rustc = toolchain;
+                  };
+                };
+              };
+            };
+          # Pods uses advertisement monitoring for case battery and auto connect.
+          hardware.bluetooth.settings.General.Experimental = true;
+
           kyle.gui = {
             swayModKey = "Mod4";
             swayExtraConfig = ''
