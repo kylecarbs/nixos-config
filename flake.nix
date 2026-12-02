@@ -48,6 +48,7 @@
           hardware.bluetooth.settings.General.Experimental = true;
 
           kyle.gui = {
+            bar = "waybar";
             swayModKey = "Mod4";
             swayExtraConfig = ''
               input type:touchpad dwt disabled

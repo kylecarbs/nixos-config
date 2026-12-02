@@ -75,14 +75,23 @@ let
   '';
 
   swayConfig = builtins.readFile ./config/sway;
+  barConfig =
+    if cfg.bar == "waybar" then ''
+      bar {
+        swaybar_command ${lib.getExe pkgs.waybar}
+      }
+    '' else builtins.readFile ./config/swaybar;
+  configWithBar = builtins.replaceStrings [ "# bar config replacer" ]
+    [ barConfig ]
+    swayConfig;
 
   configWithHeight =
     if cfg.swayBarHeight != null
     then
       builtins.replaceStrings [ "# height replacer" ]
         [ "height ${toString cfg.swayBarHeight}" ]
-        swayConfig
-    else swayConfig;
+        configWithBar
+    else configWithBar;
   configWithExtra = builtins.replaceStrings [ "# extra config replacer" ]
     [ cfg.swayExtraConfig ]
     configWithHeight;
@@ -93,9 +102,16 @@ in
 {
   imports = [
     ./base.nix
+    ./waybar.nix
   ];
 
   options.kyle.gui = {
+    bar = lib.mkOption {
+      type = lib.types.enum [ "swaybar" "waybar" ];
+      default = "swaybar";
+      description = "Status bar to launch with Sway.";
+    };
+
     swayBarHeight = lib.mkOption {
       type = lib.types.nullOr lib.types.int;
       default = null;
@@ -200,7 +216,6 @@ in
         flameshotWayland
         gammastep
         grim
-        i3status
         libnotify
         networkmanagerapplet
         rofi
@@ -212,7 +227,8 @@ in
         wf-recorder
         wl-clipboard
 
-        # Required for py3status to work.
+      ] ++ lib.optionals (cfg.bar == "swaybar") [
+        i3status
         (python3.withPackages (p: with p; [
           google-api-python-client
           httplib2
@@ -349,7 +365,9 @@ in
       };
 
       xdg.configFile."sway/config".text = configuredSwayConfig;
-      xdg.configFile."py3status/config".text = builtins.readFile ./config/py3status;
+      xdg.configFile."py3status/config" = lib.mkIf (cfg.bar == "swaybar") {
+        text = builtins.readFile ./config/py3status;
+      };
       xdg.configFile."flameshot/flameshot.ini" = {
         force = true;
         text = ''

@@ -1,0 +1,16 @@
+# Start swaybar with py3status.
+bar {
+        # height replacer
+        status_command py3status --wm sway -c ~/.config/py3status/config
+        position top
+
+        colors {
+                statusline #666666
+                separator #242424
+                background #000000
+                focused_workspace #4c7899 #285577 #ffffff
+                active_workspace #333333 #5f676a #ffffff
+                inactive_workspace #333333 #222222 #888888
+                urgent_workspace #2f343a #900000 #ffffff
+        }
+}

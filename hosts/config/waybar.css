@@ -1,0 +1,83 @@
+window#waybar,
+window#waybar * {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  min-width: 0;
+  font-family: "Fira Code";
+  font-size: 9pt;
+  font-weight: normal;
+  text-shadow: none;
+  box-shadow: none;
+  transition: none;
+}
+
+window#waybar {
+  background: #000000;
+  color: #666666;
+}
+
+#workspaces button {
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid #333333;
+  background: #222222;
+  color: #888888;
+}
+
+#workspaces button:hover {
+  background: #222222;
+  color: #888888;
+}
+
+#workspaces button.visible {
+  background: #5f676a;
+  color: #ffffff;
+}
+
+#workspaces button.focused {
+  border-color: #4c7899;
+  background: #285577;
+  color: #ffffff;
+}
+
+#workspaces button.urgent,
+#mode {
+  border: 1px solid #2f343a;
+  background: #900000;
+  color: #ffffff;
+}
+
+#mode {
+  margin-left: 4px;
+  padding: 0 5px;
+}
+
+window#waybar #custom-prs,
+window#waybar #battery,
+window#waybar #custom-disk,
+window#waybar #cpu,
+window#waybar #custom-memory,
+window#waybar #clock {
+  margin: 3px 0;
+  padding: 0 5px;
+  border-right: 1px solid #242424;
+}
+
+#cpu.warning,
+#custom-memory.warning,
+#battery.warning {
+  color: #ffff00;
+}
+
+#battery.critical {
+  color: #ff0000;
+}
+
+#battery.charging {
+  color: #fce94f;
+}
+
+#tray {
+  padding: 0 2px 0 3px;
+}

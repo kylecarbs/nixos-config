@@ -7,12 +7,18 @@ Feel free to use it as a reference!
 The laptop enables [Pods](https://github.com/superultrainc/pods) for AirPods
 controls, battery levels, ear detection, and a PipeWire microphone. Apply with
 `make laptop`; the `podsd` user service starts with the graphical session and
-shows its controls in the Sway tray. BlueZ experimental advertisement monitoring
+shows its controls in the Waybar tray. BlueZ experimental advertisement monitoring
 enables nearby case battery readings and auto connect after the AirPods have
 connected once with Pods running. Check the service with
 `systemctl --user status podsd` and inspect the AirPods with `pods status`.
 Pods uses its upstream Rust toolchain pin; update it with
 `nix flake update pods rust-overlay`.
+
+The laptop uses Waybar with the previous swaybar's 22-pixel height, Fira Code 9,
+workspace colors, and PR, battery, disk, CPU, memory, and clock layout. The PR
+count keeps its right-click shortcut to review requests. Sway launches the bar
+directly, so it does not need a separate Waybar systemd service. The desktop
+retains swaybar and py3status; `kyle.gui.bar` selects the bar per host.
 
 The laptop and desktop enable CUPS and Avahi to discover network printers,
 including driverless IPP/AirPrint printers. Apply the configuration with

@@ -14,6 +14,12 @@ Project structure:
 - `hardware/*.nix` files contain host hardware details. Role composition and role-specific host overrides happen explicitly in `flake.nix`.
 - `hosts/config/AGENTS.md` is installed onto actual hosts as user-level agent guidance. Keep repository architecture notes in this root file instead.
 
+GUI status bars:
+
+- `kyle.gui.bar` defaults to swaybar; the laptop selects Waybar and the desktop retains swaybar with py3status. Keep the bar choice host-specific.
+- Sway owns Waybar through `swaybar_command`; do not also enable its systemd service. Preserve the 22-pixel laptop bar, Fira Code 9, workspace colors, status order, and PR review shortcut when changing its appearance.
+- `bin/waybar_status.py` preserves i3status's one-decimal disk and classical memory percentages; memory warnings still use available memory.
+
 Server network exposure:
 
 - The server's public interface (`eno1`) accepts no new inbound connections. An explicit `nixos-fw` rule drops new TCP on `eno1` even if a global port is opened, SSH is allowed only on `tailscale0`, and `DOCKER-USER` drops all new forwarded traffic from `eno1` for every protocol. tailscaled's `ts-input` chain accepts all `tailscale0` traffic first, so tailnet exposure is governed by Tailscale ACLs, not the NixOS firewall. Publish services through Tailscale or a Cloudflare tunnel rather than opening public ports, and ask before adding any public exception.
