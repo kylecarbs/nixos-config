@@ -46,6 +46,7 @@
             in
             {
               imports = [ pods.homeManagerModules.default ];
+              home.packages = [ pkgs.pwvucontrol ];
               services.pods = {
                 enable = true;
                 package = pkgs.callPackage "${pods}/packaging/nix/package.nix" {

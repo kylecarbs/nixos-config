@@ -81,3 +81,7 @@ window#waybar #clock {
 #tray {
   padding: 0 2px 0 3px;
 }
+
+#wireplumber {
+  padding: 0 4px;
+}

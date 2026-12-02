@@ -20,7 +20,7 @@ in
         height = if cfg.swayBarHeight == null then 22 else cfg.swayBarHeight;
         spacing = 0;
         "modules-left" = [ "sway/workspaces" "sway/mode" ];
-        "modules-right" = [ "custom/prs" "battery" "custom/disk" "cpu" "custom/memory" "clock" "tray" ];
+        "modules-right" = [ "custom/prs" "battery" "custom/disk" "cpu" "custom/memory" "clock" "wireplumber" "tray" ];
 
         "sway/workspaces" = {
           format = "{value}";
@@ -72,6 +72,16 @@ in
           format = "{:%H:%M:%S %Z}";
           interval = 1;
           tooltip = false;
+        };
+        wireplumber = {
+          format = "{icon}";
+          "format-muted" = "🔇";
+          "format-icons" = [ "🔈" "🔉" "🔊" ];
+          "tooltip-format" = "{node_name}: {volume}%";
+          "scroll-step" = 5;
+          "max-volume" = 100;
+          "on-click" = lib.getExe pkgs.pwvucontrol;
+          "on-click-right" = "${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         };
         tray = {
           "icon-size" = 11;

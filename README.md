@@ -20,6 +20,11 @@ count keeps its right-click shortcut to review requests. Sway launches the bar
 directly, so it does not need a separate Waybar systemd service. The desktop
 retains swaybar and py3status; `kyle.gui.bar` selects the bar per host.
 
+The laptop's speaker icon opens [PWVuControl](https://github.com/saivert/pwvucontrol)
+for playback, microphone, device, and per-application audio controls. Scroll over
+the icon to change output volume, or right-click to toggle mute. PWVuControl is
+also available in the app launcher.
+
 The laptop and desktop enable CUPS and Avahi to discover network printers,
 including driverless IPP/AirPrint printers. Apply the configuration with
 `make laptop` or `make desktop`, then reopen Chrome and select the printer under
