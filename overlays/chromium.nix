@@ -1,4 +1,6 @@
-# This adds the default Chrome secrets to enable Chrome sync!
+# Legacy Google API settings for Chromium; no host currently imports this overlay.
+# The OAuth client ID/secret match Chrome's bundled shared application credentials,
+# not personal Google account tokens. The API key's origin has not been verified.
 self: super: {
   chromium = super.chromium.overrideAttrs (oldAttrs: {
     buildCommand = oldAttrs.buildCommand + ''

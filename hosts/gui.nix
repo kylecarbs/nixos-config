@@ -397,7 +397,6 @@ in
       '';
 
       home.file.".local/bin/rd".source = ../bin/rd;
-      home.file.".local/bin/rmux".source = ../bin/rmux;
       home.file.".local/bin/lmux".source = ../bin/lmux;
       home.file.".local/bin/chat".source = ../bin/chat;
       home.file.".local/bin/dmenu_emoji".source = ../bin/dmenu_emoji;
