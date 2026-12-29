@@ -75,6 +75,10 @@
               output DP-1 mode 5120x2160@165.06Hz scale 1.5 position 1920 0
             '';
           };
+          # Accept remote SSH only over Tailscale.
+          services.openssh.openFirewall = false;
+          networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+
           # AirPlay discovery and sender timing/audio replies on the laptop's LAN.
           networking.firewall.interfaces.wlp0s20f3 = {
             allowedUDPPorts = [ 5353 ];
